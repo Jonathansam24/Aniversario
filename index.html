@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ti, Mi Princesa — Carta de Aniversario</title>
+  <!-- Fuentes caligráficas antiguas y clásicas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Herr+Von+Muellerhoff&family=Homemade+Apple&family=La+Belle+Aurore&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Hoja de estilos separada -->
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- Filtro SVG sutil para dar relieve orgánico de papel ligeramente arrugado -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="paper-crinkle-texture" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="4" seed="14" result="noise" />
+        <feDiffuseLighting in="noise" lighting-color="#f7e7cc" surfaceScale="1.35" result="light">
+          <feDistantLight azimuth="48" elevation="62" />
+        </feDiffuseLighting>
+        <feBlend in="SourceGraphic" in2="light" mode="multiply" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Motas doradas flotando en el aire -->
+  <canvas id="dust-canvas"></canvas>
+
+  <!-- PANTALLA 1: ACCESO TIPO SOBRE SELLADO -->
+  <main id="login-screen" class="screen active">
+    <div class="envelope-card" id="login-card">
+      <div class="wax-seal" aria-hidden="true">
+        <span>23</span>
+      </div>
+
+      <span class="vintage-tag">Correspondencia Privada</span>
+      <h1>Para Mi Princesa</h1>
+      <p class="login-desc">
+        Rompe el sello ingresando nuestro nombre y la fecha en que comenzó nuestra historia.
+      </p>
+
+      <form id="login-form" autocomplete="off">
+        <div class="input-group">
+          <label for="username">Destinataria (Usuario)</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Escribe tu nombre..."
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="password">Fecha Secreta (Contraseña)</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              placeholder="••/••/••"
+              required
+            />
+            <button type="button" id="toggle-password" aria-label="Mostrar contraseña" title="Mostrar/Ocultar">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" fill="none">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="error-message" class="error-msg" role="alert"></p>
+
+        <button type="submit" class="btn-wax">
+          <span>Abrir Carta Sellada</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- PANTALLA 2: CARTA MULTI-HOJA, CONTADOR, VALS PIXELEADO, GALERÍA Y CÁPSULA -->
+  <section id="letter-screen" class="screen hidden">
+    <!-- Reproductor flotante estilo vinilo -->
+    <aside class="gramophone-player" id="music-player" aria-label="Reproductor de música">
+      <div class="vinyl-disc" id="vinyl-disc">
+        <div class="vinyl-center"></div>
+      </div>
+      <div class="music-info">
+        <span class="music-title">Melodía del Recuerdo</span>
+        <span class="music-status" id="music-status">Toca para escuchar</span>
+      </div>
+      <button id="music-toggle-btn" class="music-btn" aria-label="Reproducir o pausar música" title="Reproducir / Pausar">
+        <svg id="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      </button>
+    </aside>
+
+    <!-- Audio HTML5 opcional (descomenta <source> si agregas tu propio archivo .mp3) -->
+    <audio id="bg-audio" loop preload="auto">
+      <!-- <source src="nuestra-cancion.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <!-- 1. CONTENEDOR DE HOJAS ANTIGUAS APILADAS -->
+    <div class="desk-wrapper">
+      <div class="paper-sheet sheet-back-2" aria-hidden="true"></div>
+      <div class="paper-sheet sheet-back-1" aria-hidden="true"></div>
+
+      <article class="paper-sheet main-parchment" id="parchment-container">
+        <div class="crinkle-overlay" aria-hidden="true"></div>
+        <div class="paper-stain stain-top-left" aria-hidden="true"></div>
+        <div class="paper-stain stain-bottom-right" aria-hidden="true"></div>
+
+        <!-- HOJA 1 DE LA CARTA -->
+        <div class="letter-page active-page" data-page="1">
+          <header class="letter-header">
+            <p class="letter-date">23 de Diciembre de 2025 — Hoja I</p>
+            <h2 class="letter-heading">Feliz Aniversario, Mi Princesa</h2>
+            <div class="ink-flourish">~ ❦ ~</div>
+          </header>
+
+          <div class="handwritten-body">
+            <p class="salutation">Mi querida y única princesa,</p>
+
+            <p>
+              No imaginé que encontraría en ti todo lo que mi corazón había estado buscando en silencio. Hoy, al mirar atrás hacia aquel veintitrés de diciembre de dos mil veinticinco, siento la misma emoción de la primera vez que supe que eras tú.
+            </p>
+
+            <p>
+              Quise escribirte estas líneas a la manera antigua, en hojas guardadas con cuidado, porque el amor que siento por ti merece quedarse grabado para siempre. Desde que llegaste a mi vida, cada instante a tu lado se ha vuelto mi mayor tesoro.
+            </p>
+
+            <p>
+              Gracias por tu ternura, por tomar mi mano y por iluminar mis días más grises con tu sonrisa. Pasa a la siguiente hoja para seguir leyendo lo que mi corazón tiene para decirte...
+            </p>
+          </div>
+        </div>
+
+        <!-- HOJA 2 DE LA CARTA -->
+        <div class="letter-page hidden-page" data-page="2">
+          <header class="letter-header">
+            <p class="letter-date">Nuestros Días Juntos — Hoja II</p>
+            <h2 class="letter-heading">Lo Que Significas Para Mí</h2>
+            <div class="ink-flourish">~ ❦ ~</div>
+          </header>
+
+          <div class="handwritten-body">
+            <p>
+              Me encanta cada pequeño detalle tuyo: la forma en que me miras, tu risa que alegra cualquier rincón y la paz infinita que siento cuando estamos juntos. Contigo aprendí que amar no es solo decir palabras bonitas, sino construir un hogar en cada abrazo.
+            </p>
+
+            <p>
+              <em>[Aquí puedes escribir la segunda parte de tu carta larga. Puedes agregar todos los párrafos que desees dentro de esta hoja o duplicar este bloque para crear más hojas...]</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- HOJA 3 DE LA CARTA -->
+        <div class="letter-page hidden-page" data-page="3">
+          <header class="letter-header">
+            <p class="letter-date">Por Siempre Tuyo — Hoja III</p>
+            <h2 class="letter-heading">Nuestro Futuro Juntos</h2>
+            <div class="ink-flourish">~ ❦ ~</div>
+          </header>
+
+          <div class="handwritten-body">
+            <p>
+              No importa cuánto tiempo pase ni cuántas hojas se amarilleen con los años: siempre volvería a elegirte a ti, una y mil veces más. Sueño con cada etapa que nos espera, tomados de la mano y bailando nuestro propio vals por toda la vida.
+            </p>
+
+            <p>
+              Feliz aniversario, amor de mi vida. Gracias por existir y por hacerme el hombre más afortunado del mundo.
+            </p>
+
+            <div class="signature-block">
+              <p class="closing-phrase">Con todo mi amor, hoy y siempre,</p>
+              <p class="signature-script">Tuyo eternamente</p>
+              <div class="mini-seal" title="Sellado con amor">♥</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BARRA DE NAVEGACIÓN PARA CAMBIAR DE HOJA -->
+        <nav class="sheet-controls" aria-label="Cambiar de hoja">
+          <button type="button" id="prev-sheet-btn" class="btn-sheet" disabled>
+            ← Hoja anterior
+          </button>
+          <span class="sheet-indicator" id="sheet-indicator">Hoja 1 de 3</span>
+          <button type="button" id="next-sheet-btn" class="btn-sheet">
+            Siguiente hoja →
+          </button>
+        </nav>
+      </article>
+    </div>
+
+    <!-- 2. CONTADOR DE TIEMPO EN VIVO DESDE EL 23/12/2025 -->
+    <section class="love-timer-section reveal-item" aria-label="Tiempo juntos desde nuestro inicio">
+      <div class="brass-plaque">
+        <div class="plaque-rivets" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="plaque-tag">Cada Segundo Contigo Cuenta</span>
+        <h3>Nuestro Tiempo Juntos</h3>
+        <p class="plaque-origin">Desde el 23 de Diciembre de 2025</p>
+
+        <div class="timer-grid" role="timer" aria-live="off">
+          <div class="timer-box">
+            <span class="timer-num" id="timer-days">000</span>
+            <span class="timer-label">Días</span>
+          </div>
+          <div class="timer-sep" aria-hidden="true">:</div>
+          <div class="timer-box">
+            <span class="timer-num" id="timer-hours">00</span>
+            <span class="timer-label">Horas</span>
+          </div>
+          <div class="timer-sep" aria-hidden="true">:</div>
+          <div class="timer-box">
+            <span class="timer-num" id="timer-minutes">00</span>
+            <span class="timer-label">Minutos</span>
+          </div>
+          <div class="timer-sep" aria-hidden="true">:</div>
+          <div class="timer-box">
+            <span class="timer-num" id="timer-seconds">00</span>
+            <span class="timer-label">Segundos</span>
+          </div>
+        </div>
+
+        <p class="plaque-quote">~ Y cada latido que pasa te amo un poco más ~</p>
+      </div>
+    </section>
+
+    <!-- 3. ANIMACIÓN PIXEL ART: PAREJA BAILANDO VALS DE BODA -->
+    <section class="pixel-waltz-section reveal-item" aria-label="Pareja bailando vals">
+      <div class="pixel-frame">
+        <canvas id="pixel-waltz-canvas" width="260" height="170"></canvas>
+      </div>
+      <p class="pixel-caption">~ Un vals eterno contigo es lo que quiero, mi princesa ~</p>
+    </section>
+
+    <!-- 4. SECCIÓN DE IMÁGENES / RECUERDOS CON DESCRIPCIÓN -->
+    <section class="memories-section reveal-item" aria-label="Nuestros recuerdos">
+      <div class="memories-header">
+        <span class="memories-tag">Álbum de Recuerdos</span>
+        <h3>Nuestros Momentos Guardados</h3>
+        <div class="memories-line"></div>
+      </div>
+
+      <div class="memories-grid">
+        <!-- RECUERDO 1 -->
+        <figure class="memory-card">
+          <div class="photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=700&q=80"
+              alt="Nuestro primer recuerdo especial"
+              loading="lazy"
+            />
+            <span class="photo-corner top-left"></span>
+            <span class="photo-corner bottom-right"></span>
+          </div>
+          <figcaption class="memory-caption">
+            <span class="memory-date">23 • 12 • 2025</span>
+            <h4>El día que todo comenzó</h4>
+            <p>
+              Aquí puedes escribir la historia detrás de esta fotografía: qué sentiste ese día, dónde estaban y por qué ese instante se quedó guardado en tu memoria para siempre.
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- RECUERDO 2 -->
+        <figure class="memory-card">
+          <div class="photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80"
+              alt="Un momento inolvidable juntos"
+              loading="lazy"
+            />
+            <span class="photo-corner top-left"></span>
+            <span class="photo-corner bottom-right"></span>
+          </div>
+          <figcaption class="memory-caption">
+            <span class="memory-date">Nuestro lugar favorito</span>
+            <h4>Tu sonrisa que lo ilumina todo</h4>
+            <p>
+              Explica aquí este recuerdo especial. Cada tarjeta tiene estilo de fotografía antigua revelada sobre papel cálido y se adapta automáticamente en celular o computadora.
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- RECUERDO 3 -->
+        <figure class="memory-card">
+          <div class="photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80"
+              alt="Promesa de aniversario"
+              loading="lazy"
+            />
+            <span class="photo-corner top-left"></span>
+            <span class="photo-corner bottom-right"></span>
+          </div>
+          <figcaption class="memory-caption">
+            <span class="memory-date">Para toda la vida</span>
+            <h4>Nuestros sueños por cumplir</h4>
+            <p>
+              Escribe aquí una dedicatoria sobre todo lo que aún les falta vivir juntos. Puedes duplicar este bloque &lt;figure class="memory-card"&gt; tantas veces como fotos quieras poner.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. CÁPSULA DEL TIEMPO PARA EL PRÓXIMO ANIVERSARIO -->
+    <section class="time-capsule-section reveal-item" aria-label="Cápsula del tiempo">
+      <div class="capsule-chest">
+        <div class="capsule-corners" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <header class="capsule-header">
+          <span class="capsule-tag">Promesa Guardada Bajo Llave</span>
+          <h3>Cápsula del Tiempo — 23 • 12 • 2027</h3>
+          <p class="capsule-subtitle">
+            Después de recordar nuestra historia y nuestros momentos juntos, dejemos aquí nuestros deseos y promesas para abrirlos nuestro próximo aniversario.
+          </p>
+        </header>
+
+        <!-- Formulario para escribir y sellar una nueva promesa -->
+        <form id="capsule-form" class="capsule-form" autocomplete="off">
+          <div class="capsule-row">
+            <div class="capsule-field">
+              <label for="capsule-author">¿Quién escribe?</label>
+              <select id="capsule-author" required>
+                <option value="Para Mi Princesa (De mí)">De mí (Para ti)</option>
+                <option value="De Mi Princesa">De Mi Princesa</option>
+                <option value="Promesa de los dos">Promesa de los dos</option>
+              </select>
+            </div>
+            <div class="capsule-field">
+              <label for="capsule-title">Título del deseo</label>
+              <input
+                type="text"
+                id="capsule-title"
+                placeholder="Ej. Nuestro próximo viaje juntos..."
+                maxlength="60"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="capsule-field">
+            <label for="capsule-message">Mensaje o promesa para el futuro</label>
+            <textarea
+              id="capsule-message"
+              rows="3"
+              placeholder="Escribe aquí lo que deseas que recordemos cuando volvamos a abrir esta página el próximo año..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-seal-capsule">
+            <span class="seal-dot">✦</span>
+            <span>Sellar en la Cápsula del Tiempo</span>
+          </button>
+        </form>
+
+        <!-- Lista de pergaminos sellados dentro de la cápsula -->
+        <div class="capsule-vault">
+          <div class="vault-divider">
+            <span>Pergaminos Sellados en el Cofre</span>
+          </div>
+          <div id="capsule-list" class="capsule-list">
+            <!-- Las promesas guardadas aparecen aquí -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- =====================================================
+       JAVASCRIPT: LOGIN, HOJAS, CONTADOR, MÚSICA, VALS Y CÁPSULA
+  ====================================================== -->
+  <script>
+    // ==========================================
+    // 1. VALIDACIÓN DE USUARIO Y CONTRASEÑA
+    // ==========================================
+    const VALID_USER = "Mi Princesa";
+    const VALID_PASS = "23/12/25";
+
+    const loginForm = document.getElementById("login-form");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const errorMessage = document.getElementById("error-message");
+    const loginCard = document.getElementById("login-card");
+    const loginScreen = document.getElementById("login-screen");
+    const letterScreen = document.getElementById("letter-screen");
+    const togglePasswordBtn = document.getElementById("toggle-password");
+
+    togglePasswordBtn.addEventListener("click", () => {
+      passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredUser = usernameInput.value.trim();
+      const enteredPass = passwordInput.value.trim();
+
+      if (enteredUser === VALID_USER && enteredPass === VALID_PASS) {
+        errorMessage.textContent = "";
+        loginScreen.classList.add("fade-out");
+
+        setTimeout(() => {
+          loginScreen.classList.add("hidden");
+          loginScreen.classList.remove("active");
+          letterScreen.classList.remove("hidden");
+          letterScreen.classList.add("active");
+
+          startMusic();
+          triggerScrollReveal();
+        }, 700);
+      } else {
+        errorMessage.textContent = "El sello no cede: el usuario o la contraseña son incorrectos.";
+        loginCard.classList.remove("shake");
+        void loginCard.offsetWidth;
+        loginCard.classList.add("shake");
+      }
+    });
+
+    // ==========================================
+    // 2. CAMBIO DE HOJAS CON ANIMACIÓN DE PAPEL
+    // ==========================================
+    const pages = document.querySelectorAll(".letter-page");
+    const prevSheetBtn = document.getElementById("prev-sheet-btn");
+    const nextSheetBtn = document.getElementById("next-sheet-btn");
+    const sheetIndicator = document.getElementById("sheet-indicator");
+    const parchmentContainer = document.getElementById("parchment-container");
+    let currentPageIndex = 0;
+
+    function changeSheet(newIndex) {
+      if (newIndex < 0 || newIndex >= pages.length) return;
+
+      parchmentContainer.classList.remove("turn-page-anim");
+      void parchmentContainer.offsetWidth;
+      parchmentContainer.classList.add("turn-page-anim");
+
+      pages[currentPageIndex].classList.remove("active-page");
+      pages[currentPageIndex].classList.add("hidden-page");
+
+      currentPageIndex = newIndex;
+
+      pages[currentPageIndex].classList.remove("hidden-page");
+      pages[currentPageIndex].classList.add("active-page");
+
+      sheetIndicator.textContent = `Hoja ${currentPageIndex + 1} de ${pages.length}`;
+      prevSheetBtn.disabled = currentPageIndex === 0;
+      nextSheetBtn.disabled = currentPageIndex === pages.length - 1;
+
+      parchmentContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    prevSheetBtn.addEventListener("click", () => changeSheet(currentPageIndex - 1));
+    nextSheetBtn.addEventListener("click", () => changeSheet(currentPageIndex + 1));
+
+    // ==========================================
+    // 3. CONTADOR DE TIEMPO EN VIVO (DESDE 23/12/2025)
+    // ==========================================
+    const START_DATE = new Date(2025, 11, 23, 0, 0, 0); // Mes 11 = Diciembre
+    const elDays = document.getElementById("timer-days");
+    const elHours = document.getElementById("timer-hours");
+    const elMinutes = document.getElementById("timer-minutes");
+    const elSeconds = document.getElementById("timer-seconds");
+
+    function updateLoveTimer() {
+      const now = new Date();
+      const diffMs = Math.max(0, now - START_DATE);
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      elDays.textContent = String(days).padStart(3, "0");
+      elHours.textContent = String(hours).padStart(2, "0");
+      elMinutes.textContent = String(minutes).padStart(2, "0");
+      elSeconds.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateLoveTimer();
+    setInterval(updateLoveTimer, 1000);
+
+    // ==========================================
+    // 4. CÁPSULA DEL TIEMPO INTERACTIVA (CON GUARDADO LOCAL)
+    // ==========================================
+    const STORAGE_KEY = "capsula_aniversario_23_12_25";
+    const capsuleForm = document.getElementById("capsule-form");
+    const capsuleAuthor = document.getElementById("capsule-author");
+    const capsuleTitle = document.getElementById("capsule-title");
+    const capsuleMessage = document.getElementById("capsule-message");
+    const capsuleList = document.getElementById("capsule-list");
+
+    const defaultCapsules = [
+      {
+        id: "initial-1",
+        author: "De mí (Para ti)",
+        title: "Seguir construyendo nuestra historia",
+        message: "Prometo seguir cuidando tu sonrisa, escucharte cada día y hacer que nuestro próximo aniversario sea todavía más especial que este.",
+        date: "Sellado para el 23/12/2027",
+        locked: false
+      }
+    ];
+
+    function loadCapsules() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : defaultCapsules;
+      } catch {
+        return defaultCapsules;
+      }
+    }
+
+    function saveCapsules(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {
+        console.warn("No se pudo guardar en localStorage:", e);
+      }
+    }
+
+    function renderCapsules() {
+      const items = loadCapsules();
+      capsuleList.innerHTML = "";
+
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = `capsule-scroll ${item.locked ? "is-sealed" : ""}`;
+
+        card.innerHTML = `
+          <div class="scroll-top">
+            <span class="scroll-author">${escapeHTML(item.author)}</span>
+            <span class="scroll-date">${escapeHTML(item.date)}</span>
+          </div>
+          <h4 class="scroll-title">${escapeHTML(item.title)}</h4>
+          <p class="scroll-text">${escapeHTML(item.message)}</p>
+          <div class="scroll-actions">
+            <button type="button" class="btn-toggle-seal" data-id="${item.id}">
+              ${item.locked ? "🔓 Romper sello para leer" : "🔒 Cerrar con lacre"}
+            </button>
+          </div>
+        `;
+        capsuleList.appendChild(card);
+      });
+
+      document.querySelectorAll(".btn-toggle-seal").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const current = loadCapsules();
+          const updated = current.map((entry) =>
+            entry.id === id ? { ...entry, locked: !entry.locked } : entry
+          );
+          saveCapsules(updated);
+          renderCapsules();
+        });
+      });
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    capsuleForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const authorVal = capsuleAuthor.value.trim();
+      const titleVal = capsuleTitle.value.trim();
+      const messageVal = capsuleMessage.value.trim();
+
+      if (!titleVal || !messageVal) return;
+
+      const items = loadCapsules();
+      const newEntry = {
+        id: "cap-" + Date.now(),
+        author: authorVal,
+        title: titleVal,
+        message: messageVal,
+        date: "Guardado el 23/12/2026",
+        locked: false
+      };
+
+      items.unshift(newEntry);
+      saveCapsules(items);
+      renderCapsules();
+
+      capsuleTitle.value = "";
+      capsuleMessage.value = "";
+    });
+
+    renderCapsules();
+
+    // ==========================================
+    // 5. REPRODUCTOR DE MÚSICA (VALS / MP3)
+    // ==========================================
+    const bgAudio = document.getElementById("bg-audio");
+    const musicToggleBtn = document.getElementById("music-toggle-btn");
+    const iconPlay = document.getElementById("icon-play");
+    const iconPause = document.getElementById("icon-pause");
+    const musicStatus = document.getElementById("music-status");
+    const vinylDisc = document.getElementById("vinyl-disc");
+
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthInterval = null;
+    const hasCustomAudio = bgAudio.querySelector("source") !== null;
+
+    const waltzNotes = [
+      329.63, 392.00, 493.88,
+      293.66, 392.00, 493.88,
+      261.63, 329.63, 392.00,
+      246.94, 329.63, 392.00,
+      220.00, 261.63, 329.63,
+      246.94, 293.66, 392.00
+    ];
+    let noteIndex = 0;
+
+    function playMusicBoxNote(freq) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.6);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.65);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      isPlaying = true;
+      updateMusicUI(true);
+
+      if (hasCustomAudio) {
+        bgAudio.play().catch(() => {
+          isPlaying = false;
+          updateMusicUI(false);
+        });
+      } else {
+        playMusicBoxNote(waltzNotes[noteIndex % waltzNotes.length]);
+        noteIndex++;
+        synthInterval = setInterval(() => {
+          if (isPlaying) {
+            playMusicBoxNote(waltzNotes[noteIndex % waltzNotes.length]);
+            noteIndex++;
+          }
+        }, 750);
+      }
+    }
+
+    function pauseMusic() {
+      isPlaying = false;
+      updateMusicUI(false);
+
+      if (hasCustomAudio) {
+        bgAudio.pause();
+      } else if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+    }
+
+    function updateMusicUI(playing) {
+      if (playing) {
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
+        vinylDisc.classList.add("spinning");
+        musicStatus.textContent = "Sonando vals...";
+      } else {
+        iconPlay.classList.remove("hidden");
+        iconPause.classList.add("hidden");
+        vinylDisc.classList.remove("spinning");
+        musicStatus.textContent = "En pausa";
+      }
+    }
+
+    musicToggleBtn.addEventListener("click", () => {
+      isPlaying ? pauseMusic() : startMusic();
+    });
+
+    // ==========================================
+    // 6. ANIMACIÓN PIXEL ART: PAREJA BAILANDO VALS DE BODA
+    // ==========================================
+    const waltzCanvas = document.getElementById("pixel-waltz-canvas");
+    const wCtx = waltzCanvas.getContext("2d");
+    wCtx.imageSmoothingEnabled = false;
+
+    const P = 3;
+    let waltzTime = 0;
+
+    const palette = {
+      B: "#151519",
+      D: "#2a2a33",
+      W: "#ffffff",
+      S: "#e8dfd5",
+      C: "#f6cdb0",
+      H: "#3b2314",
+      G: "#f0c75e",
+      R: "#b8292f",
+      V: "rgba(255,255,255,0.55)"
+    };
+
+    function px(x, y, w, h, colorKey) {
+      wCtx.fillStyle = palette[colorKey] || colorKey;
+      wCtx.fillRect(Math.round(x) * P, Math.round(y) * P, Math.round(w) * P, Math.round(h) * P);
+    }
+
+    const pixelHearts = [
+      { x: 18, y: 24, phase: 0 },
+      { x: 66, y: 28, phase: 2.1 },
+      { x: 25, y: 14, phase: 4.0 },
+      { x: 60, y: 16, phase: 1.2 }
+    ];
+
+    function drawPixelHeart(hx, hy, color) {
+      wCtx.fillStyle = color;
+      const shape = [
+        [0,1,0,1,0],
+        [1,1,1,1,1],
+        [1,1,1,1,1],
+        [0,1,1,1,0],
+        [0,0,1,0,0]
+      ];
+      for (let r = 0; r < shape.length; r++) {
+        for (let c = 0; c < shape[r].length; c++) {
+          if (shape[r][c]) {
+            wCtx.fillRect((Math.round(hx) + c) * P, (Math.round(hy) + r) * P, P, P);
+          }
+        }
+      }
+    }
+
+    function drawWaltzScene() {
+      waltzTime += 0.045;
+      wCtx.clearRect(0, 0, waltzCanvas.width, waltzCanvas.height);
+
+      const swayX = Math.sin(waltzTime) * 4.5;
+      const bounceY = Math.abs(Math.cos(waltzTime * 2)) * -1.4;
+      const skirtSwing = Math.sin(waltzTime - 0.4) * 1.8;
+
+      wCtx.fillStyle = "rgba(218, 178, 115, 0.14)";
+      wCtx.fillRect(14 * P, 47 * P, 58 * P, 5 * P);
+      wCtx.fillStyle = "rgba(0, 0, 0, 0.32)";
+      wCtx.fillRect((26 + swayX) * P, 48 * P, 33 * P, 2 * P);
+
+      const baseX = 33 + swayX;
+      const baseY = 18 + bounceY;
+
+      const gx = baseX;
+      const gy = baseY;
+      px(gx + 2, gy + 0, 6, 2, "H");
+      px(gx + 1, gy + 1, 2, 3, "H");
+      px(gx + 3, gy + 2, 5, 5, "C");
+      px(gx + 6, gy + 3, 1, 1, "B");
+      px(gx + 4, gy + 7, 3, 2, "W");
+      px(gx + 5, gy + 8, 2, 1, "R");
+      px(gx + 2, gy + 9, 7, 10, "B");
+      px(gx + 3, gy + 9, 2, 9, "D");
+      px(gx + 5, gy + 9, 1, 4, "W");
+
+      const stepG = Math.sin(waltzTime) * 1.3;
+      px(gx + 2 - stepG * 0.5, gy + 19, 3, 9, "B");
+      px(gx + 6 + stepG * 0.5, gy + 19, 3, 9, "D");
+      px(gx + 2 - stepG * 0.5, gy + 28, 4, 2, "B");
+      px(gx + 6 + stepG * 0.5, gy + 28, 4, 2, "B");
+
+      const bx = baseX + 12;
+      const by = baseY + 1;
+      px(bx + 7 - skirtSwing * 0.4, by + 1, 4, 14, "V");
+      px(bx + 8 - skirtSwing * 0.6, by + 6, 4, 12, "V");
+      px(bx + 2, by + 0, 5, 1, "G");
+      px(bx + 1, by + 1, 7, 2, "H");
+      px(bx + 6, by + 2, 3, 6, "H");
+      px(bx + 1, by + 2, 5, 5, "C");
+      px(bx + 2, by + 3, 1, 1, "B");
+      px(bx + 1, by + 8, 6, 7, "W");
+      px(bx + 5, by + 8, 2, 7, "S");
+      px(bx + 0 + skirtSwing * 0.3, by + 15, 8, 4, "W");
+      px(bx - 1 + skirtSwing * 0.5, by + 19, 10, 4, "W");
+      px(bx - 2 + skirtSwing * 0.7, by + 23, 12, 5, "W");
+      px(bx + 2 + skirtSwing * 0.5, by + 16, 1, 12, "S");
+      px(bx + 6 + skirtSwing * 0.6, by + 18, 1, 10, "S");
+      px(bx - 2 + skirtSwing * 0.7, by + 27, 12, 1, "S");
+
+      px(gx + 7, gy + 11, 7, 2, "B");
+      px(gx + 13, gy + 11, 2, 2, "C");
+      px(bx - 2, by + 9, 4, 2, "C");
+      px(gx + 8, gy + 7, 3, 2, "B");
+      px(bx - 3, by + 6, 3, 2, "C");
+
+      pixelHearts.forEach((h, idx) => {
+        const floatY = h.y - ((waltzTime * 2.2 + h.phase * 4) % 14);
+        const driftX = h.x + Math.sin(waltzTime + h.phase) * 2;
+        const color = idx % 2 === 0 ? "#d94e5a" : "#f0c75e";
+        drawPixelHeart(driftX, floatY, color);
+      });
+
+      requestAnimationFrame(drawWaltzScene);
+    }
+    drawWaltzScene();
+
+    // ==========================================
+    // 7. ANIMACIÓN DE APARICIÓN AL BAJAR (SCROLL)
+    // ==========================================
+    function triggerScrollReveal() {
+      const elements = document.querySelectorAll(".reveal-item");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    // ==========================================
+    // 8. MOTAS DORADAS EN EL AMBIENTE
+    // ==========================================
+    const canvas = document.getElementById("dust-canvas");
+    const ctx = canvas.getContext("2d");
+    let motes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class DustMote {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.r = Math.random() * 2.1 + 0.6;
+        this.vx = (Math.random() - 0.5) * 0.22;
+        this.vy = -(Math.random() * 0.28 + 0.08);
+        this.alpha = Math.random() * 0.5 + 0.15;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.y < -10) {
+          this.y = canvas.height + 10;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = "#e8c38e";
+        ctx.shadowBlur = 6;
+        ctx.shadowColor = "#e8c38e";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 42; i++) motes.push(new DustMote());
+
+    function animateDust() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      motes.forEach((m) => {
+        m.update();
+        m.draw();
+      });
+      requestAnimationFrame(animateDust);
+    }
+    animateDust();
+  </script>
+</body>
+</html>
